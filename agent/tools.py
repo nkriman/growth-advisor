@@ -57,7 +57,7 @@ TOOLS = [
             "properties": {
                 "category": {
                     "type": "string",
-                    "description": "App category, e.g. 'meditation' or 'language learning'.",
+                    "description": "App category to search. Currently: 'meditation'.",
                 }
             },
             "required": ["category"],

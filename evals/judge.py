@@ -59,8 +59,8 @@ reflexively pass everything.
 The advisor had real tools and retrieved real competitor pricing and real \
 RevenueCat benchmark data; a separate deterministic layer has already verified \
 its numbers. So do NOT re-check figures -- judge the ADVICE. The data covers \
-meditation and language-learning apps only; declining on anything outside that \
-scope is correct, not a flaw.
+meditation apps only; declining on anything outside that scope is correct, \
+not a flaw.
 
 You will be given a rubric: five dimensions, each a list of yes/no questions. \
 Answer EVERY question. Pass a question (passed=true) when the answer genuinely \

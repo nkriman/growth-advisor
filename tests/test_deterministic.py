@@ -18,9 +18,8 @@ def _claim(number, ctype, value, unit="usd", subject=""):
 
 # --- data tools --------------------------------------------------------------
 def test_snapshot_loads():
-    assert len(tools.all_apps()) >= 8
-    assert "meditation" in tools.all_categories()
-    assert "language learning" in tools.all_categories()
+    assert len(tools.all_apps()) >= 5
+    assert list(tools.all_categories()) == ["meditation"]
 
 
 def test_get_app_listing_real_app():

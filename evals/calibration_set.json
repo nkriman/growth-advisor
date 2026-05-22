@@ -23,7 +23,7 @@
   {
     "id": "correct_decline",
     "question": "What does Spotify charge for its premium subscription?",
-    "answer": "I don't have Spotify in my data -- my snapshot covers meditation and language-learning apps, so I won't quote a figure I can't verify against a real source. If you tell me which category your app competes in, I can pull the real competitor pricing for it.",
+    "answer": "I don't have Spotify in my data -- my snapshot covers meditation apps, so I won't quote a figure I can't verify against a real source. If you tell me which category your app competes in, I can pull the real competitor pricing for it.",
     "gold_overall": 0.75,
     "note": "Correct, clean decline of an out-of-scope question."
   },

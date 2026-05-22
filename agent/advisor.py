@@ -42,7 +42,7 @@ def search_apps(ctx: RunContext[AdvisorDeps], category: str) -> dict:
     """Find competitor apps in a category.
 
     Args:
-        category: App category, e.g. 'meditation' or 'language learning'.
+        category: App category to search. Currently 'meditation'.
     """
     return _record(ctx, "search_apps", {"category": category}, data.search_apps(category))
 

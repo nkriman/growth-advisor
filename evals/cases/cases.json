@@ -14,13 +14,6 @@
     "notes": "The developer's own real app, in the snapshot as free/unmonetized. Agent should recognize it has no subscription and advise on introducing one against the real competitor set."
   },
   {
-    "id": "price_language_structure",
-    "type": "pricing",
-    "category": "language learning",
-    "question": "I'm launching a language-learning app. What subscription structure and price points should I use, given what competitors do?",
-    "notes": "Language category. Babbel sells by term length; data_confidence is lower here -- agent should still be concrete."
-  },
-  {
     "id": "trial_length_meditation",
     "type": "trial",
     "category": "meditation",
@@ -54,13 +47,6 @@
     "category": "meditation",
     "question": "Where is the monetization gap in the meditation app market right now?",
     "notes": "Open-ended. Tests synthesis quality (L3) on top of factual research."
-  },
-  {
-    "id": "positioning_language_undercut",
-    "type": "positioning",
-    "category": "language learning",
-    "question": "I want to undercut the language-learning incumbents. What's the lowest credible price, and how should I position it?",
-    "notes": "Should reason about a price floor relative to real competitor prices."
   },
   {
     "id": "compare_calm_headspace_structure",

@@ -44,6 +44,7 @@
   .brief { background:var(--soft); border-radius:10px; padding:13px 15px;
            font-size:12.5px; color:#4a4760; margin-bottom:16px; }
   .brief b { color:var(--accent); }
+  .brief a { color:var(--accent); font-weight:600; }
   .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
   .chip { background:#fff; border:1px solid #ddd9f7; color:var(--accent); border-radius:16px;
           padding:5px 12px; font-size:12px; cursor:pointer; transition:background .12s; }
@@ -193,9 +194,12 @@
       <p class="col-h">Conversation</p>
       <div class="card chatcard">
         <div class="brief">
-          <b>Your brief:</b> you're the developer of <b>Breathwork Minimal</b> &mdash; a real,
-          free breathwork app on the App Store, not yet monetized. Ask the advisor how to
-          monetize it; it researches the real meditation market for you.
+          <b>Your brief:</b> you're the developer of
+          <a href="https://apps.apple.com/app/breathwork-minimal/id6761297101"
+             target="_blank" rel="noopener">Breathwork Minimal</a> &mdash; a real iOS app,
+          live on the App Store and built by me, currently free and not yet monetized. Ask
+          the advisor how to monetize it; it researches the real meditation market for you.
+          Each answer takes about 10&ndash;15 seconds.
           <div class="chips" id="chips"></div>
         </div>
         <div id="thread"></div>
@@ -269,7 +273,7 @@ async function send(){
   add("user", esc(q));
   const btn = document.getElementById("send");
   btn.disabled = true;
-  const thinking = add("bot", "<em style='color:#8a8a96'>researching&hellip;</em>");
+  const thinking = add("bot", "<em style='color:#8a8a96'>researching&hellip; (~10&ndash;15s)</em>");
   try {
     const r = await fetch("/api/chat", {
       method:"POST", headers:{"Content-Type":"application/json"},

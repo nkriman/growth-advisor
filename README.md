@@ -44,13 +44,13 @@ key is RevenueCat's own later publication.
 
 ## Current results
 
-From the 23-case golden suite (`evals/results/latest.json`), on Claude
+From the 21-case golden suite (`evals/results/latest.json`), on Claude
 **Haiku 4.5** (cheapest model — one config knob in `agent/config.py`):
 
 - **Trajectory:** 100% — every run took a sound tool-use path
 - **L1 factual grounding:** 100% — 0 hallucinations, every case clean
-- **L2 logical validity:** ~90% — the flags are claim-extraction noise, not real arithmetic errors (see `WRITEUP.md`)
-- **L3 advice quality:** ~0.68 overall — the judge is *adversarial*, so this is a deliberately critical number, not a vanity score
+- **L2 logical validity:** ~98% — the few flags are claim-extraction noise, not real arithmetic errors (see `WRITEUP.md`)
+- **L3 advice quality:** ~0.67 overall — the judge is *adversarial*, so this is a deliberately critical number, not a vanity score
 - **L3 judge calibration:** mean abs error ≈ 0.13 vs hand-rated gold — i.e. trust an individual L3 score to roughly ±0.13
 - **Retrodiction alignment:** 0.85
 
@@ -61,7 +61,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
 
-python -m evals.suite          # run the 23-case layered evaluation
+python -m evals.suite          # run the 21-case layered evaluation
 python -m evals.calibrate      # measure how much to trust the L3 judge
 python -m evals.retrodiction   # the un-cheatable advice test
 python -m scripts.build_snapshot   # provenance report for the data
@@ -76,11 +76,11 @@ Deploy to a public URL with Modal: see [`modal_app.py`](modal_app.py).
 
 - **Agent** — Pydantic AI agent, three tools over a real public-data snapshot
   (`agent/`); every run captures a trace (reasoning + tool calls + tokens).
-- **Data** — real App Store / Play Store pricing for meditation and
-  language-learning apps, plus real RevenueCat SOSA benchmarks. Committed with
-  per-record source URLs (`data/snapshot/`); the agent never invents data and
-  the snapshot is auditable. It includes a real unmonetized app — *Breathwork
-  Minimal* — so the agent can be asked to advise on monetizing it.
+- **Data** — real App Store pricing for the meditation-app category, plus real
+  RevenueCat SOSA benchmarks. Committed with per-record source URLs
+  (`data/snapshot/`); the agent never invents data and the snapshot is
+  auditable. It includes a real unmonetized app — *Breathwork Minimal* — so the
+  agent can be asked to advise on monetizing it.
 - **Harness** — `pydantic_evals` Dataset/Cases/Evaluators orchestrates the run;
   Trajectory/L1/L2 are deterministic Python; L3 is an adversarial rubric-checklist
   judge; retrodiction uses DeepEval `GEval` (`evals/`).

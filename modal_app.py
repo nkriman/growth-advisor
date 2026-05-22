@@ -28,7 +28,9 @@ app = modal.App("growth-advisor")
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
-        "pydantic-ai==1.100.0",
+        # slim + the Anthropic provider only -- the full pydantic-ai pulls
+        # every model provider (OpenAI, Cohere, Gemini, ...) and slows cold starts.
+        "pydantic-ai-slim[anthropic]==1.100.0",
         "anthropic==0.104.0",
         "fastapi==0.136.1",
         "uvicorn==0.47.0",
@@ -42,7 +44,7 @@ image = (
 @app.function(
     image=image,
     secrets=[modal.Secret.from_name("growth-advisor-secrets")],
-    min_containers=0,
+    min_containers=1,  # keep one container warm -- no cold start on the demo
 )
 @modal.asgi_app()
 def web():
