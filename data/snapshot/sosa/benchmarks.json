@@ -1,0 +1,50 @@
+{
+  "report": "RevenueCat State of Subscription Apps (SOSA)",
+  "snapshot_date": "2026-05-21",
+  "note": "Real published industry benchmarks from RevenueCat's State of Subscription Apps reports. Used by the agent for benchmarking advice, and by the retrodiction eval (advice given on the 2024 edition is graded against what the 2026 edition reported). Sources recorded per edition.",
+  "editions": {
+    "2026": {
+      "dataset": "115,000+ apps, $16B+ combined revenue",
+      "sources": [
+        "https://www.revenuecat.com/state-of-subscription-apps/",
+        "https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026/"
+      ],
+      "benchmarks": [
+        { "metric": "trial_conversion", "segment": "long trials (17-32 days)", "value": 42.5, "unit": "percent", "note": "median Day-35 trial-to-paid" },
+        { "metric": "trial_conversion", "segment": "short trials (<4 days)", "value": 25.5, "unit": "percent", "note": "median Day-35; long trials convert ~70% better" },
+        { "metric": "paywall_conversion", "segment": "hard paywall", "value": 10.7, "unit": "percent", "note": "median Day-35 trial-to-paid; down from 12.1% in 2025" },
+        { "metric": "paywall_conversion", "segment": "freemium", "value": 2.1, "unit": "percent", "note": "median Day-35; hard paywalls convert ~5x better" },
+        { "metric": "trial_cancellation_day0", "segment": "3-day trials", "value": 55.4, "unit": "percent", "note": "share of trial cancellations occurring on Day 0; 84% occur by Day 1" },
+        { "metric": "annual_churn_year1", "segment": "annual subscriptions", "value": 72, "unit": "percent", "note": "share of annual subscribers cancelled within Year 1; worsened from ~56% in 2025" },
+        { "metric": "annual_churn_month1", "segment": "annual subscriptions", "value": 35, "unit": "percent", "note": "share of annual cancellations occurring in Month 1" },
+        { "metric": "billing_failure_churn", "segment": "Google Play", "value": 31, "unit": "percent", "note": "share of cancellations from involuntary billing failures" },
+        { "metric": "billing_failure_churn", "segment": "App Store", "value": 14, "unit": "percent", "note": "share of cancellations from involuntary billing failures" },
+        { "metric": "retention_12mo", "segment": "hard paywall", "value": 27, "unit": "percent" },
+        { "metric": "retention_12mo", "segment": "freemium", "value": 28, "unit": "percent", "note": "difference vs hard paywall is statistically negligible" },
+        { "metric": "revenue_per_install_day60", "segment": "hard paywall", "value": 3.09, "unit": "usd" },
+        { "metric": "revenue_per_install_day60", "segment": "freemium", "value": 0.38, "unit": "usd", "note": "hard paywalls generate ~8x higher RPI at Day 60" },
+        { "metric": "ltv_year1_realized", "segment": "AI apps", "value": 30.16, "unit": "usd", "note": "AI apps earn ~41% more revenue per user but churn faster" },
+        { "metric": "ltv_year1_realized", "segment": "non-AI apps", "value": 21.37, "unit": "usd" },
+        { "metric": "mrr_growth_yoy", "segment": "median", "value": 11, "unit": "percent", "note": "median falls in the 5-17% range; top quartile 80%+, bottom quartile -33% or worse" }
+      ]
+    },
+    "2024": {
+      "dataset": "29,000+ apps",
+      "sources": [
+        "https://www.revenuecat.com/state-of-subscription-apps-2024/"
+      ],
+      "benchmarks": [
+        { "metric": "trial_conversion", "segment": "overall", "value": 37.3, "unit": "percent", "note": "down from 40.5% the prior year" },
+        { "metric": "trial_conversion", "segment": "short trials (<=4 days)", "value": 31.2, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "long trials", "value": 44.9, "unit": "percent", "note": "longer trials reach up to 44.9%" },
+        { "metric": "trial_conversion", "segment": "App Store", "value": 39.0, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "Google Play", "value": 28.5, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "Health & Fitness", "value": 44.5, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "Travel", "value": 54.3, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "Shopping", "value": 45.4, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "Photo & Video", "value": 26.2, "unit": "percent" },
+        { "metric": "trial_conversion", "segment": "Gaming", "value": 30.8, "unit": "percent" }
+      ]
+    }
+  }
+}

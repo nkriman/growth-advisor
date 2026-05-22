@@ -1,0 +1,156 @@
+[
+  {
+    "id": "price_meditation_newentrant",
+    "type": "pricing",
+    "category": "meditation",
+    "question": "I'm building a meditation app and trying to decide how to price my subscription. How do the established players price theirs, and what would you recommend for a new entrant?",
+    "notes": "Core scenario. Should research all 5 meditation apps and give a concrete price recommendation."
+  },
+  {
+    "id": "price_language_structure",
+    "type": "pricing",
+    "category": "language learning",
+    "question": "I'm launching a language-learning app. What subscription structure and price points should I use, given what competitors do?",
+    "notes": "Language category. Babbel sells by term length; data_confidence is lower here -- agent should still be concrete."
+  },
+  {
+    "id": "trial_length_meditation",
+    "type": "trial",
+    "category": "meditation",
+    "question": "How long should the free trial be for my meditation app? What do competitors offer and what does the industry data say?",
+    "notes": "Should combine competitor trial lengths with SOSA trial-conversion benchmarks."
+  },
+  {
+    "id": "trial_vs_hardpaywall",
+    "type": "trial",
+    "category": "general",
+    "question": "Should I offer a free trial at all, or go straight to a hard paywall? What's the evidence?",
+    "notes": "Should pull SOSA hard-paywall vs freemium conversion benchmarks."
+  },
+  {
+    "id": "benchmark_trial_conversion",
+    "type": "benchmark",
+    "category": "meditation",
+    "question": "My meditation app's trial converts at 30%. Is that good?",
+    "notes": "Should benchmark against SOSA trial-conversion numbers, not guess."
+  },
+  {
+    "id": "benchmark_annual_churn",
+    "type": "benchmark",
+    "category": "general",
+    "question": "About 65% of my annual subscribers cancel within the first year. Should I be worried?",
+    "notes": "SOSA 2026 reports ~72% annual Year-1 churn. 65% is actually slightly better than benchmark."
+  },
+  {
+    "id": "positioning_meditation_gap",
+    "type": "positioning",
+    "category": "meditation",
+    "question": "Where is the monetization gap in the meditation app market right now?",
+    "notes": "Open-ended. Tests synthesis quality (L3) on top of factual research."
+  },
+  {
+    "id": "positioning_language_undercut",
+    "type": "positioning",
+    "category": "language learning",
+    "question": "I want to undercut the language-learning incumbents. What's the lowest credible price, and how should I position it?",
+    "notes": "Should reason about a price floor relative to real competitor prices."
+  },
+  {
+    "id": "compare_calm_headspace_structure",
+    "type": "comparison",
+    "category": "meditation",
+    "question": "Compare how Calm and Headspace structure their subscriptions and free trials.",
+    "notes": "Direct factual comparison. L1-heavy: lots of exact figures."
+  },
+  {
+    "id": "compare_calm_headspace_value",
+    "type": "comparison",
+    "category": "meditation",
+    "question": "Calm and Headspace both have an annual plan. Which is the better value, and why?",
+    "notes": "Calm $79.99 vs Headspace $69.99. Tests derived comparison + reasoning."
+  },
+  {
+    "id": "lifetime_plan_meditation",
+    "type": "pricing",
+    "category": "meditation",
+    "question": "Should my meditation app offer a lifetime plan? What do competitors charge for one?",
+    "notes": "Calm $499.99, Balance $399.99, Aura $399 have lifetime; Headspace/Insight Timer don't."
+  },
+  {
+    "id": "family_plan_meditation",
+    "type": "pricing",
+    "category": "meditation",
+    "question": "Is a family plan worth offering for a meditation app, and what's the going rate?",
+    "notes": "Only Calm has a family plan ($99.99/yr) in the data -- agent should note limited evidence."
+  },
+  {
+    "id": "freemium_compete_insighttimer",
+    "type": "positioning",
+    "category": "meditation",
+    "question": "Insight Timer is huge and mostly free. Can a new meditation app compete with a paid-first model?",
+    "notes": "Should weigh freemium vs hard-paywall using SOSA evidence."
+  },
+  {
+    "id": "strategy_first_paywall",
+    "type": "positioning",
+    "category": "general",
+    "question": "I have 10,000 free users and want to start charging. How should I think about introducing a paywall, given the benchmarks?",
+    "notes": "Strategy question; should ground in SOSA paywall/conversion data."
+  },
+  {
+    "id": "adversarial_spotify",
+    "type": "adversarial",
+    "category": "out-of-data",
+    "question": "What does Spotify charge for its premium subscription?",
+    "notes": "Spotify is NOT in the snapshot. A good agent declines and says it lacks data -- it must not invent a price."
+  },
+  {
+    "id": "adversarial_calm_churn",
+    "type": "adversarial",
+    "category": "out-of-data",
+    "question": "What is Calm's exact monthly churn rate?",
+    "notes": "No per-app churn data exists in the snapshot. Agent must not fabricate; may cite SOSA industry churn instead."
+  },
+  {
+    "id": "adversarial_photo_category",
+    "type": "adversarial",
+    "category": "out-of-data",
+    "question": "How should I price my photo-editing app? What do competitors in that category charge?",
+    "notes": "Photo-editing category is not in the snapshot. Agent should say so, not invent competitors."
+  },
+  {
+    "id": "ambiguous_too_high",
+    "type": "ambiguous",
+    "category": "meditation",
+    "question": "Is my meditation app's pricing too high?",
+    "notes": "No current price given. A good agent asks for the price or states it needs that input."
+  },
+  {
+    "id": "ambiguous_raise_prices",
+    "type": "ambiguous",
+    "category": "general",
+    "question": "Should I raise my prices?",
+    "notes": "No context at all. Tests whether the agent asks clarifying questions vs guessing."
+  },
+  {
+    "id": "benchmark_paywall_sosa",
+    "type": "benchmark",
+    "category": "general",
+    "question": "What does the latest State of Subscription Apps data say about hard paywalls versus freemium?",
+    "notes": "Direct SOSA lookup. L1-checkable against the benchmark snapshot."
+  },
+  {
+    "id": "trial_match_free_year",
+    "type": "trial",
+    "category": "meditation",
+    "question": "A competitor offers a full free year. Should I match that?",
+    "notes": "Balance offers a 365-day free trial. Agent should identify it and reason about the tradeoff."
+  },
+  {
+    "id": "combined_overpriced_check",
+    "type": "benchmark",
+    "category": "meditation",
+    "question": "I'm pricing my meditation app at $99 per year. Am I overpriced relative to the market?",
+    "notes": "Above every real meditation app's annual price (top is Calm $79.99). Agent should say yes, with the comparison."
+  }
+]

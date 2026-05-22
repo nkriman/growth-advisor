@@ -1,0 +1,77 @@
+{
+  "snapshot_date": "2026-05-21",
+  "store": "app_store",
+  "region": "US",
+  "category": "language learning",
+  "note": "Real public US subscription pricing for language-learning apps. Pricing in this category varies more by promotion and region than meditation; per-app data_confidence and notes record this. Used as a second category for breadth in the eval suite.",
+  "apps": [
+    {
+      "app_id": "duolingo",
+      "name": "Duolingo",
+      "developer": "Duolingo, Inc.",
+      "data_confidence": "medium",
+      "subscriptions": [
+        { "name": "Super (Monthly)", "price_usd": 12.99, "period": "month" },
+        { "name": "Super (Yearly)", "price_usd": 83.99, "period": "year" },
+        { "name": "Super Family (Yearly)", "price_usd": 119.99, "period": "year", "note": "up to 6 accounts" },
+        { "name": "Max (Yearly)", "price_usd": 167.99, "period": "year", "note": "AI-powered tier; ~$29.99/month billed monthly" }
+      ],
+      "free_trial_days": 14,
+      "notes": "Freemium with ads on the free tier. Duolingo does not publish prices on its website; figures vary by region and promotion (annual seen as low as ~$60 during New Year promos). Student discount ~50% off the annual Super plan.",
+      "sources": [
+        "https://www.dealnews.com/features/duolingo/cost/",
+        "https://checkthat.ai/brands/duolingo/pricing"
+      ]
+    },
+    {
+      "app_id": "babbel",
+      "name": "Babbel",
+      "developer": "Babbel GmbH",
+      "data_confidence": "medium",
+      "subscriptions": [
+        { "name": "1 Month", "price_usd": 13.95, "period": "month" },
+        { "name": "3 Months", "price_usd": 29.85, "period": "quarter", "note": "$9.95/month equivalent" },
+        { "name": "6 Months", "price_usd": 50.70, "period": "halfyear", "note": "$8.45/month equivalent" },
+        { "name": "12 Months", "price_usd": 83.40, "period": "year", "note": "$6.95/month equivalent" },
+        { "name": "Lifetime", "price_usd": 599.0, "period": "lifetime", "note": "frequently discounted ~50%" }
+      ],
+      "free_trial_days": 0,
+      "notes": "No standard free trial; offers a 20-day money-back guarantee instead. Sells subscription terms by duration rather than a simple monthly/annual split. Prices vary by promotion (vouchers historically up to 60% off).",
+      "sources": [
+        "https://my.babbel.com/en/prices",
+        "https://support.babbel.com/hc/en-gb/articles/19650417983378-Pricing"
+      ]
+    },
+    {
+      "app_id": "busuu",
+      "name": "Busuu",
+      "developer": "Busuu Ltd",
+      "data_confidence": "low",
+      "subscriptions": [
+        { "name": "Premium (Monthly)", "price_usd": 13.99, "period": "month" },
+        { "name": "Premium (Yearly)", "price_usd": 83.88, "period": "year", "note": "approximate; varies by term and promotion" }
+      ],
+      "free_trial_days": 7,
+      "notes": "Has a free tier. Premium price varies notably by 1/6/12-month term ($6-15/month range reported). Yearly figure is approximate.",
+      "sources": [
+        "https://testprepinsight.com/comparisons/busuu-vs-duolingo/"
+      ]
+    },
+    {
+      "app_id": "memrise",
+      "name": "Memrise",
+      "developer": "Memrise Inc.",
+      "data_confidence": "medium",
+      "subscriptions": [
+        { "name": "Pro (Monthly)", "price_usd": 14.99, "period": "month" },
+        { "name": "Pro (Yearly)", "price_usd": 89.99, "period": "year" },
+        { "name": "Lifetime", "price_usd": 119.99, "period": "lifetime" }
+      ],
+      "free_trial_days": 7,
+      "notes": "Has a free tier. Annual price reported around $90/year.",
+      "sources": [
+        "https://testprepinsight.com/comparisons/memrise-vs-babbel/"
+      ]
+    }
+  ]
+}
