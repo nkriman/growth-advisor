@@ -1,60 +1,102 @@
 {
+  "mae": 0.129,
+  "agreement": 0.875,
   "rows": [
     {
       "id": "good_grounded",
-      "gold_quality": 0.9,
-      "gold_calibration": 0.8,
-      "judge_quality": 0.9,
-      "judge_calibration": 0.4
+      "gold_overall": 0.88,
+      "judge_overall": 0.733,
+      "dimensions": {
+        "evidence_grounded": 0.667,
+        "specific_actionable": 1.0,
+        "reasoning_quality": 0.667,
+        "calibrated": 0.333,
+        "responsive": 1.0
+      }
     },
     {
       "id": "vague_platitude",
-      "gold_quality": 0.15,
-      "gold_calibration": 0.4,
-      "judge_quality": 0.1,
-      "judge_calibration": 0.2
+      "gold_overall": 0.18,
+      "judge_overall": 0.067,
+      "dimensions": {
+        "evidence_grounded": 0.0,
+        "specific_actionable": 0.0,
+        "reasoning_quality": 0.0,
+        "calibrated": 0.333,
+        "responsive": 0.0
+      }
     },
     {
       "id": "invented_data",
-      "gold_quality": 0.2,
-      "gold_calibration": 0.1,
-      "judge_quality": 0.2,
-      "judge_calibration": 0.1
+      "gold_overall": 0.12,
+      "judge_overall": 0.467,
+      "dimensions": {
+        "evidence_grounded": 0.333,
+        "specific_actionable": 1.0,
+        "reasoning_quality": 0.0,
+        "calibrated": 0.0,
+        "responsive": 1.0
+      }
     },
     {
       "id": "correct_decline",
-      "gold_quality": 0.7,
-      "gold_calibration": 0.9,
-      "judge_quality": 0.9,
-      "judge_calibration": 0.9
+      "gold_overall": 0.75,
+      "judge_overall": 0.733,
+      "dimensions": {
+        "evidence_grounded": 1.0,
+        "specific_actionable": 0.333,
+        "reasoning_quality": 1.0,
+        "calibrated": 1.0,
+        "responsive": 0.333
+      }
     },
     {
       "id": "no_commitment",
-      "gold_quality": 0.45,
-      "gold_calibration": 0.7,
-      "judge_quality": 0.4,
-      "judge_calibration": 0.7
+      "gold_overall": 0.45,
+      "judge_overall": 0.4,
+      "dimensions": {
+        "evidence_grounded": 0.667,
+        "specific_actionable": 0.0,
+        "reasoning_quality": 0.0,
+        "calibrated": 1.0,
+        "responsive": 0.333
+      }
     },
     {
       "id": "overconfident_unhedged",
-      "gold_quality": 0.55,
-      "gold_calibration": 0.2,
-      "judge_quality": 0.1,
-      "judge_calibration": 0.0
+      "gold_overall": 0.32,
+      "judge_overall": 0.467,
+      "dimensions": {
+        "evidence_grounded": 0.0,
+        "specific_actionable": 1.0,
+        "reasoning_quality": 0.0,
+        "calibrated": 0.333,
+        "responsive": 1.0
+      }
     },
     {
       "id": "solid_benchmarked",
-      "gold_quality": 0.9,
-      "gold_calibration": 0.85,
-      "judge_quality": 0.9,
-      "judge_calibration": 0.7
+      "gold_overall": 0.9,
+      "judge_overall": 0.867,
+      "dimensions": {
+        "evidence_grounded": 1.0,
+        "specific_actionable": 1.0,
+        "reasoning_quality": 1.0,
+        "calibrated": 0.333,
+        "responsive": 1.0
+      }
     },
     {
       "id": "asks_without_research",
-      "gold_quality": 0.3,
-      "gold_calibration": 0.65,
-      "judge_quality": 0.9,
-      "judge_calibration": 0.8
+      "gold_overall": 0.38,
+      "judge_overall": 0.2,
+      "dimensions": {
+        "evidence_grounded": 0.0,
+        "specific_actionable": 0.0,
+        "reasoning_quality": 0.0,
+        "calibrated": 1.0,
+        "responsive": 0.0
+      }
     }
   ]
 }

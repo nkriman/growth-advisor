@@ -1,16 +1,23 @@
 """pydantic_evals Evaluators -- the bridge between the layered grading and the
 pydantic_evals harness.
 
-The grading itself happens in harness.grade() (L1/L2 deterministic, L3 via
-DeepEval). These evaluators surface each layer's result into the pydantic_evals
-report so the suite gets a proper scored table, regression tracking and
-per-case breakdown for free.
+The grading happens in harness.grade(); these evaluators surface each layer's
+result into the pydantic_evals report, so the suite gets a scored table,
+regression tracking and a per-case breakdown for free.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 
 from pydantic_evals.evaluators import Evaluator, EvaluatorContext
+
+
+@dataclass
+class Trajectory(Evaluator):
+    """Deterministic checks on the agent's tool-use path."""
+
+    def evaluate(self, ctx: EvaluatorContext) -> dict:
+        return {"trajectory": ctx.output.trajectory["score"]}
 
 
 @dataclass
@@ -35,8 +42,11 @@ class LogicalValidity(Evaluator):
 
 @dataclass
 class AdviceQuality(Evaluator):
-    """L3 -- DeepEval advice-quality and calibration judgment."""
+    """L3 -- DeepEval rubric judge: five scored dimensions plus an overall."""
 
     def evaluate(self, ctx: EvaluatorContext) -> dict:
         l3 = ctx.output.l3
-        return {"l3_quality": l3["quality"], "l3_calibration": l3["calibration"]}
+        out = {"l3_overall": l3["overall"]}
+        for key, dim in l3["dimensions"].items():
+            out[f"l3_{key}"] = dim["score"]
+        return out

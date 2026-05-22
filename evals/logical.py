@@ -1,15 +1,10 @@
 """L2 -- logical validity (un-cheatable by math).
 
 Checks every DERIVED claim against the agent's own stated facts. The agent is
-instructed to show its work: when it derives a figure (a per-month equivalent,
-a price gap, a percentage difference) it should state the retrieved numbers it
-came from. L2 takes the agent's factual claims as the basis and asks: can each
-derived number be reproduced from that basis by a standard arithmetic step?
-
-Using the agent's *own* facts as the basis -- rather than the whole snapshot --
-keeps the basis small, so a derived number only validates when the agent
-genuinely showed operands that produce it. That avoids the false positives a
-blind search over hundreds of snapshot values would create.
+told to show its work; L2 takes its factual claims as the basis and recomputes
+each derived number from them. When a derivation reproduces, L2 records the
+exact operation it found (e.g. "79.99 / 12") -- so the evaluation surface can
+show the real arithmetic, not a verdict word.
 
 Pure recomputation -- no LLM. Arithmetic is not a matter of opinion.
 """
@@ -26,7 +21,8 @@ _ABS_TOL = 0.05
 @dataclass
 class L2Result:
     claim: Claim
-    status: str   # valid | unverified | unverifiable
+    status: str        # valid | unverified | unverifiable
+    derivation: str    # the operation found, e.g. "79.99 / 12" -- "" if none
     detail: str
 
 
@@ -60,76 +56,101 @@ def _close(x: float, target: float) -> bool:
     return abs(x - target) <= max(_ABS_TOL, _REL_TOL * abs(target))
 
 
-def _reproducible(value: float, unit: str, basis: list[float]) -> bool:
-    """True if `value` is recomputable from the agent's own stated numbers.
+def _n(x: float) -> str:
+    return f"{x:g}"
 
-    The basis always includes 100, so percentage complements (retention =
-    100 - churn) reproduce. Operations cover per-period splits, annualizing,
-    differences, ratios, products (e.g. 6 seats x price) and percent-of
-    (e.g. installs x conversion-rate).
+
+def _reproduce(value: float, unit: str, basis: list[tuple[float, str]]) -> str | None:
+    """Return the arithmetic operation that reproduces `value`, or None.
+
+    `basis` carries units, so a same-unit operation (a price gap, a percentage
+    change) only ever uses operands of that unit -- which keeps the reported
+    derivation sensible. Cross-unit products (seats x price, installs x rate)
+    are still allowed, since those are real derivations.
     """
     if not basis:
-        return False
+        return None
+    allv = [v for v, _ in basis]
+    usd = [v for v, u in basis if u == "usd"]
+    pct = [v for v, u in basis if u == "percent"]
+
     if unit == "usd":
-        for a in basis:
-            for split in (a / 2, a / 3, a / 4, a / 6, a / 12, a / 52, a / 365,
-                          a * 12, a * 2, a * 3, a * 4, a * 6):
-                if _close(split, value):
-                    return True
-        for a in basis:
-            for b in basis:
-                for x in (abs(a - b), a * b, a * b / 100):
-                    if _close(x, value):
-                        return True
-        return False
-    if unit == "percent":
-        for a in basis:
-            for b in basis:
-                if a == b:
-                    continue
-                cands = [abs(a - b)]
-                if b:
-                    cands += [(a - b) / b * 100, (b - a) / b * 100, a / b * 100]
-                for x in cands:
-                    if _close(x, value):
-                        return True
-        return False
-    # days / counts / multiples
-    for a in basis:
-        for b in basis:
-            cands = [abs(a - b), a + b, a * b, a * b / 100]
-            if b:
-                cands.append(a / b)
-            for x in cands:
+        for a in usd:
+            for b in usd:                              # price gap
+                if a > b and _close(a - b, value):
+                    return f"{_n(a)} - {_n(b)}"
+        for a in usd:                                  # per-period split
+            for label, x in (("/ 2", a / 2), ("/ 3", a / 3), ("/ 4", a / 4),
+                             ("/ 6", a / 6), ("/ 12", a / 12), ("/ 52", a / 52),
+                             ("/ 365", a / 365), ("x 12", a * 12)):
                 if _close(x, value):
-                    return True
-    return False
+                    return f"{_n(a)} {label}"
+        for a in usd:                                  # price x (seats / rate)
+            for b in allv:
+                if _close(a * b, value):
+                    return f"{_n(a)} x {_n(b)}"
+                if b and _close(a * b / 100, value):
+                    return f"{_n(a)} x {_n(b)}%"
+        return None
+
+    if unit == "percent":
+        # point difference -- only meaningful between two percentages
+        for a in pct:
+            for b in pct:
+                if a != b and _close(abs(a - b), value):
+                    return f"{_n(max(a, b))} - {_n(min(a, b))} pts"
+        # %-change / ratio -- any same-unit pair (a % premium between two
+        # prices, a % change between two counts, ...). Never cross-unit.
+        others = [v for v, u in basis if u not in ("usd", "percent")]
+        for group in (pct, usd, others):
+            for a in group:
+                for b in group:
+                    if a == b or not b:
+                        continue
+                    if _close((a - b) / b * 100, value) or _close((b - a) / b * 100, value):
+                        return f"%-change of {_n(a)} vs {_n(b)}"
+                    if _close(a / b * 100, value):
+                        return f"{_n(a)} / {_n(b)} x 100"
+        return None
+
+    for a in allv:
+        for b in allv:
+            if _close(abs(a - b), value):
+                return f"{_n(max(a, b))} - {_n(min(a, b))}"
+            if _close(a + b, value):
+                return f"{_n(a)} + {_n(b)}"
+            if _close(a * b, value):
+                return f"{_n(a)} x {_n(b)}"
+            if b and _close(a * b / 100, value):
+                return f"{_n(a)} x {_n(b)}%"
+            if b and _close(a / b, value):
+                return f"{_n(a)} / {_n(b)}"
+    return None
 
 
 def check(claims: list[Claim]) -> L2Report:
     """Grade derived claims by recomputing them from the agent's own facts."""
-    # Basis: every non-derived number the agent stated (facts, comparatives and
-    # proposed/hypothetical figures it then computes from), plus 100 for
-    # percentage complements.
+    # Basis: every non-derived number the agent stated, with its unit, plus 100
+    # for percentage complements (retention = 100 - churn).
     basis = [
-        c.value for c in claims if c.claim_type != "derived" and c.value is not None
-    ] + [100.0]
+        (c.value, c.unit)
+        for c in claims
+        if c.claim_type != "derived" and c.value is not None
+    ]
+    basis.append((100.0, "percent"))
     results: list[L2Result] = []
     for c in claims:
         if c.claim_type != "derived":
             continue
         if c.value is None:
-            results.append(L2Result(c, "unverifiable", "no parseable number"))
+            results.append(L2Result(c, "unverifiable", "", "no parseable number"))
             continue
-        ok = _reproducible(abs(c.value), c.unit, basis)
-        results.append(
-            L2Result(
-                c,
-                "valid" if ok else "unverified",
-                "reproducible from the agent's stated figures"
-                if ok
-                else "not reproducible from the agent's stated figures "
-                "(arithmetic error, or operands not shown)",
-            )
-        )
+        op = _reproduce(abs(c.value), c.unit, basis)
+        if op:
+            results.append(L2Result(c, "valid", op, "recomputed from the agent's own figures"))
+        else:
+            results.append(L2Result(
+                c, "unverified", "",
+                "not reproducible from the agent's stated figures",
+            ))
     return L2Report(results)

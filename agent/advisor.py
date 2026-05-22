@@ -1,8 +1,10 @@
 """The Growth Advisor agent, built on Pydantic AI.
 
-A Pydantic AI Agent with three tools over the real public-data snapshot. Tool
-calls are captured into the run's deps object so the eval harness and the web
-UI can inspect exactly what the agent looked at.
+A Pydantic AI Agent with three tools over the real public-data snapshot. Each
+run captures three things for the eval harness and the UI:
+  - tool_calls -- what the agent looked at (name, input, result)
+  - trace      -- the ordered step-by-step: intermediate reasoning + tool calls
+  - usage      -- model requests and token counts
 """
 from __future__ import annotations
 
@@ -75,17 +77,60 @@ def get_sosa_benchmark(ctx: RunContext[AdvisorDeps], topic: str = "", edition: s
 class Result:
     answer: str
     tool_calls: list
+    trace: list = field(default_factory=list)
+    usage: dict = field(default_factory=dict)
+
+
+def _build_trace(run_result, answer: str) -> list:
+    """Flatten the run's messages into an ordered reasoning + tool-call trace."""
+    trace: list = []
+    try:
+        messages = run_result.all_messages()
+    except Exception:
+        return trace
+    for msg in messages:
+        for part in getattr(msg, "parts", []):
+            kind = getattr(part, "part_kind", "")
+            if kind == "thinking":
+                text = (getattr(part, "content", "") or "").strip()
+                if text:
+                    trace.append({"kind": "thinking", "text": text})
+            elif kind == "text":
+                text = (getattr(part, "content", "") or "").strip()
+                if text and text != answer.strip():
+                    trace.append({"kind": "narration", "text": text})
+            elif kind == "tool-call":
+                args = getattr(part, "args", None)
+                trace.append({
+                    "kind": "tool",
+                    "name": getattr(part, "tool_name", "tool"),
+                    "args": args if isinstance(args, dict) else {},
+                })
+    return trace
+
+
+def _usage(run_result) -> dict:
+    try:
+        u = run_result.usage()
+    except Exception:
+        return {}
+    return {
+        "requests": getattr(u, "requests", 0),
+        "input_tokens": getattr(u, "input_tokens", 0) or 0,
+        "output_tokens": getattr(u, "output_tokens", 0) or 0,
+        "total_tokens": getattr(u, "total_tokens", 0) or 0,
+    }
 
 
 def run(question: str) -> Result:
     """Run the advisor synchronously (CLI / web request)."""
     deps = AdvisorDeps()
     res = advisor.run_sync(question, deps=deps)
-    return Result(answer=res.output, tool_calls=deps.tool_calls)
+    return Result(res.output, deps.tool_calls, _build_trace(res, res.output), _usage(res))
 
 
 async def arun(question: str) -> Result:
     """Run the advisor asynchronously (used by the concurrent eval suite)."""
     deps = AdvisorDeps()
     res = await advisor.run(question, deps=deps)
-    return Result(answer=res.output, tool_calls=deps.tool_calls)
+    return Result(res.output, deps.tool_calls, _build_trace(res, res.output), _usage(res))

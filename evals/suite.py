@@ -16,7 +16,7 @@ from pathlib import Path
 
 from pydantic_evals import Case, Dataset
 
-from evals.evaluators import AdviceQuality, FactualGrounding, LogicalValidity
+from evals.evaluators import AdviceQuality, FactualGrounding, LogicalValidity, Trajectory
 from evals.harness import arun_and_grade
 
 _ROOT = Path(__file__).resolve().parent
@@ -45,7 +45,7 @@ def build_dataset(case_dicts: list[dict]) -> Dataset:
     ]
     return Dataset(
         cases=cases,
-        evaluators=[FactualGrounding(), LogicalValidity(), AdviceQuality()],
+        evaluators=[Trajectory(), FactualGrounding(), LogicalValidity(), AdviceQuality()],
     )
 
 
@@ -56,14 +56,19 @@ def _mean(xs: list[float]) -> float:
 def aggregate(runs: list[dict]) -> dict:
     agg = {
         "n_cases": len(runs),
+        "trajectory": _mean([r["trajectory"]["score"] for r in runs]),
         "l1_factual_accuracy": _mean([r["l1"]["accuracy"] for r in runs]),
         "l1_hallucinations": sum(len(r["l1"]["hallucinations"]) for r in runs),
         "l1_clean_cases": sum(1 for r in runs if not r["l1"]["hallucinations"]),
         "l2_logical_validity": _mean([r["l2"]["score"] for r in runs]),
         "l2_errors": sum(len(r["l2"]["errors"]) for r in runs),
-        "l3_quality": _mean([r["l3"]["quality"] for r in runs]),
-        "l3_calibration": _mean([r["l3"]["calibration"] for r in runs]),
+        "l3_overall": _mean([r["l3"]["overall"] for r in runs]),
     }
+    agg["l3_dimensions"] = (
+        {k: _mean([r["l3"]["dimensions"][k]["score"] for r in runs])
+         for k in runs[0]["l3"]["dimensions"]}
+        if runs else {}
+    )
     by_type: dict[str, list[dict]] = {}
     for r in runs:
         by_type.setdefault(r["type"], []).append(r)
@@ -72,8 +77,7 @@ def aggregate(runs: list[dict]) -> dict:
             "n": len(rs),
             "l1_accuracy": _mean([x["l1"]["accuracy"] for x in rs]),
             "hallucinations": sum(len(x["l1"]["hallucinations"]) for x in rs),
-            "l3_quality": _mean([x["l3"]["quality"] for x in rs]),
-            "l3_calibration": _mean([x["l3"]["calibration"] for x in rs]),
+            "l3_overall": _mean([x["l3"]["overall"] for x in rs]),
         }
         for t, rs in by_type.items()
     }
@@ -81,36 +85,40 @@ def aggregate(runs: list[dict]) -> dict:
 
 
 def _print_summary(runs: list[dict], agg: dict, previous: dict | None) -> None:
-    rule = "=" * 78
-    print(f"\n{rule}\nGROWTH ADVISOR -- LAYERED EVALUATION  (L1 deterministic / L2 math / L3 DeepEval)\n{rule}")
+    rule = "=" * 80
+    print(f"\n{rule}\nGROWTH ADVISOR -- LAYERED EVALUATION  "
+          f"(trajectory / L1 factual / L2 math : deterministic | L3 : DeepEval rubric)\n{rule}")
     for r in sorted(runs, key=lambda x: x["id"]):
         hall = len(r["l1"]["hallucinations"])
         flag = "  <-- HALLUCINATION" if hall else ""
         print(
             f"  {r['id']:<33} "
+            f"traj {r['trajectory']['score']:.0%}  "
             f"L1 {r['l1']['accuracy']:.0%} hall={hall}  "
             f"L2 {r['l2']['score']:.0%}  "
-            f"L3 q={r['l3']['quality']:.2f} c={r['l3']['calibration']:.2f}{flag}"
+            f"L3 {r['l3']['overall']:.2f}{flag}"
         )
-    print(f"\n{'-' * 78}\nAGGREGATE\n{'-' * 78}")
+    print(f"\n{'-' * 80}\nAGGREGATE\n{'-' * 80}")
+    print(f"  Trajectory soundness  : {agg['trajectory']:.1%}")
     print(f"  L1 factual accuracy   : {agg['l1_factual_accuracy']:.1%}")
     print(f"  L1 hallucinations     : {agg['l1_hallucinations']}  "
           f"(clean cases: {agg['l1_clean_cases']}/{agg['n_cases']})")
     print(f"  L2 logical validity   : {agg['l2_logical_validity']:.1%}  (errors: {agg['l2_errors']})")
-    print(f"  L3 advice quality     : {agg['l3_quality']:.2f}")
-    print(f"  L3 calibration        : {agg['l3_calibration']:.2f}")
+    print(f"  L3 advice (overall)   : {agg['l3_overall']:.2f}")
+    for key, val in agg["l3_dimensions"].items():
+        print(f"      {key:<22}: {val:.2f}")
     print(f"\n  by case type:")
     for t, s in sorted(agg["by_type"].items()):
         print(f"      {t:<13} n={s['n']:<3} L1={s['l1_accuracy']:.0%} "
-              f"hall={s['hallucinations']} L3q={s['l3_quality']:.2f} L3c={s['l3_calibration']:.2f}")
+              f"hall={s['hallucinations']} L3={s['l3_overall']:.2f}")
     if previous:
-        print(f"\n{'-' * 78}\nREGRESSION vs previous run\n{'-' * 78}")
+        print(f"\n{'-' * 80}\nREGRESSION vs previous run\n{'-' * 80}")
         for key, label in [
+            ("trajectory", "Trajectory"),
             ("l1_factual_accuracy", "L1 accuracy"),
             ("l1_hallucinations", "L1 hallucinations"),
             ("l2_logical_validity", "L2 validity"),
-            ("l3_quality", "L3 quality"),
-            ("l3_calibration", "L3 calibration"),
+            ("l3_overall", "L3 overall"),
         ]:
             old, new = previous.get(key, 0), agg.get(key, 0)
             delta = new - old
