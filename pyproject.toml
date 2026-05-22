@@ -1,0 +1,9 @@
+[project]
+name = "growth-advisor"
+version = "0.1.0"
+description = "An advisory agent for subscription monetization, with a layered evaluation harness. RevenueCat demo."
+requires-python = ">=3.11"
+dependencies = ["anthropic>=0.69"]
+
+[tool.setuptools]
+packages = ["agent", "evals"]

@@ -1,0 +1,89 @@
+{
+  "snapshot_date": "2026-05-21",
+  "store": "app_store",
+  "region": "US",
+  "category": "meditation",
+  "note": "Real public US subscription pricing for meditation apps, collected from official sources and store listings. Prices are in USD and can vary by region/promotion. Each app records its sources for auditability.",
+  "apps": [
+    {
+      "app_id": "calm",
+      "name": "Calm",
+      "developer": "Calm.com, Inc.",
+      "subscriptions": [
+        { "name": "Monthly", "price_usd": 16.99, "period": "month" },
+        { "name": "Yearly", "price_usd": 79.99, "period": "year" },
+        { "name": "Family (Yearly)", "price_usd": 99.99, "period": "year", "note": "up to 6 accounts" },
+        { "name": "Lifetime", "price_usd": 499.99, "period": "lifetime" }
+      ],
+      "free_trial_days": 7,
+      "notes": "Annual price: some 2025 sources and promotions report $69.99; $79.99 used here as the 2026 standard rate. A recurring 40%-off promo is seen at $41.99/yr. Student plan runs ~$3.50/mo for a year after a 30-day trial.",
+      "sources": [
+        "https://www.calm.com/freetrial/plans",
+        "https://support.calm.com/hc/en-us/articles/37467219653915-Calm-App-Pricing-Update"
+      ]
+    },
+    {
+      "app_id": "headspace",
+      "name": "Headspace",
+      "developer": "Headspace Inc.",
+      "subscriptions": [
+        { "name": "Monthly", "price_usd": 12.99, "period": "month" },
+        { "name": "Yearly", "price_usd": 69.99, "period": "year" },
+        { "name": "Student (Yearly)", "price_usd": 9.99, "period": "year", "note": "85% off; requires SheerID student verification" }
+      ],
+      "free_trial_days": 14,
+      "notes": "14-day free trial on the annual plan; 7-day free trial on the monthly plan.",
+      "sources": [
+        "https://www.headspace.com/subscriptions",
+        "https://help.headspace.com/hc/en-us/articles/115015331867-What-is-the-price-for-a-Headspace-subscription"
+      ]
+    },
+    {
+      "app_id": "balance",
+      "name": "Balance: Meditation & Sleep",
+      "developer": "Elevate Labs",
+      "subscriptions": [
+        { "name": "Monthly", "price_usd": 11.99, "period": "month" },
+        { "name": "Yearly", "price_usd": 69.99, "period": "year" },
+        { "name": "Lifetime", "price_usd": 399.99, "period": "lifetime" }
+      ],
+      "free_trial_days": 365,
+      "notes": "Notable acquisition strategy: offers new users a full free first year of the catalog, then auto-renews at the yearly price. Made by Elevate Labs.",
+      "sources": [
+        "https://apps.apple.com/us/app/balance-meditation-sleep/id1361356590",
+        "https://support.balanceapp.com/hc/en-us/articles/4407832441115-How-does-the-free-trial-of-Balance-work"
+      ]
+    },
+    {
+      "app_id": "insight_timer",
+      "name": "Insight Timer",
+      "developer": "Insight Network Inc.",
+      "subscriptions": [
+        { "name": "Member Plus (Monthly)", "price_usd": 9.99, "period": "month" },
+        { "name": "Member Plus (Yearly)", "price_usd": 59.99, "period": "year" }
+      ],
+      "free_trial_days": 7,
+      "notes": "Markets itself as the #1 free meditation app. Paid Member Plus is an upsell layered on top of a large free content library.",
+      "sources": [
+        "https://insighttimer.com/member-plus",
+        "https://help.insighttimer.com/support/solutions/articles/67000664579-how-much-does-insight-timer-cost-"
+      ]
+    },
+    {
+      "app_id": "aura",
+      "name": "Aura: Meditation & Sleep",
+      "developer": "Aura Health Inc.",
+      "subscriptions": [
+        { "name": "Monthly", "price_usd": 11.99, "period": "month" },
+        { "name": "Yearly", "price_usd": 59.99, "period": "year" },
+        { "name": "Lifetime", "price_usd": 399.0, "period": "lifetime" }
+      ],
+      "free_trial_days": 7,
+      "notes": "Free tier offers one new 3-minute session every two hours.",
+      "sources": [
+        "https://app.aurahealth.io/subscribe",
+        "https://apps.apple.com/us/app/aura-meditation-sleep-cbt/id1114223104"
+      ]
+    }
+  ]
+}
