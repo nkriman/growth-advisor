@@ -5,3 +5,5 @@ __pycache__/
 
 evals/results/run_*.json
 evals/cases/promoted_*.json
+.playwright-mcp/
+live-tab.png

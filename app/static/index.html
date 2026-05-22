@@ -167,10 +167,10 @@
 
 <script>
 const SUGGESTED = [
-  "How should I price my subscription?",
-  "How long should my free trial be?",
+  "How should I price my meditation app's subscription?",
+  "How long should my meditation app's free trial be?",
   "Where's the monetization gap in the meditation market?",
-  "I'm pricing at $99/year - am I overpriced?",
+  "My meditation app is priced at $99/year - am I overpriced?",
 ];
 let PW = localStorage.getItem("ga_pw") || "";
 let lastQuestion = "";
@@ -269,7 +269,7 @@ function renderEval(g){
       <div class="verdict ${l2.errors.length?'bad':'ok'}">
         ${l2none ? '&mdash;' : l2.valid + ' / ' + l2.total + (l2.errors.length?' &#10007;':' &#10003;')}</div>
       <div class="note">${l2none ? 'No derived figures in this answer.'
-        : 'Each derived figure recomputed from the agent\\'s own stated numbers.'}</div>
+        : 'Each derived figure recomputed from the figures the agent stated.'}</div>
     </div>
 
     <div class="layer">
