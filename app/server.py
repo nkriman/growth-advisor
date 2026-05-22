@@ -24,7 +24,6 @@ from evals.harness import arun_and_grade
 
 _ROOT = Path(__file__).resolve().parent
 _STATIC = _ROOT / "static"
-_RESULTS = _ROOT.parent / "evals" / "results"
 _CASES = _ROOT.parent / "evals" / "cases"
 
 # A public URL needs a shared password so the Anthropic key is not burned by
@@ -87,14 +86,3 @@ def promote(req: PromoteRequest) -> dict:
     return {"saved": name}
 
 
-@app.get("/api/evals")
-def evals() -> dict:
-    def _load(name: str):
-        path = _RESULTS / name
-        return json.loads(path.read_text()) if path.exists() else None
-
-    return {
-        "suite": _load("latest.json"),
-        "calibration": _load("calibration.json"),
-        "retrodiction": _load("retrodiction.json"),
-    }

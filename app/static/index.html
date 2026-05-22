@@ -185,10 +185,6 @@
     State&nbsp;of&nbsp;Subscription&nbsp;Apps benchmarks. The right pane is the point: every answer is
     graded live &mdash; L1 checks each figure against real data, L2 recomputes each derivation,
     L3 is a calibrated LLM judge of the advice.</p>
-  <nav>
-    <button class="on" id="tab-live" onclick="showTab('live')">Live</button>
-    <button id="tab-suite" onclick="showTab('suite')">Eval Suite</button>
-  </nav>
 </header>
 
 <main>
@@ -218,10 +214,6 @@
       </div>
     </div>
   </section>
-
-  <section id="suite" hidden>
-    <div id="suitebody"><div class="empty">Loading offline results&hellip;</div></div>
-  </section>
 </main>
 
 <script>
@@ -249,13 +241,6 @@ SUGGESTED.forEach(s => {
   chips.appendChild(c);
 });
 
-function showTab(t){
-  document.getElementById("live").hidden = t !== "live";
-  document.getElementById("suite").hidden = t !== "suite";
-  document.getElementById("tab-live").classList.toggle("on", t === "live");
-  document.getElementById("tab-suite").classList.toggle("on", t === "suite");
-  if (t === "suite") loadSuite();
-}
 function esc(s){ return (s||"").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 // Returns the .content node so the caller can replace its inner HTML.
@@ -439,57 +424,6 @@ async function promote(){
   } catch(e){ msg.textContent = "error: " + e.message; }
 }
 
-async function loadSuite(){
-  const body = document.getElementById("suitebody");
-  if (body.dataset.loaded) return;
-  const d = await (await fetch("/api/evals")).json();
-  if (!d.suite){
-    body.innerHTML = "<div class='empty'>No suite results yet. Run <code>python -m evals.suite</code>.</div>";
-    return;
-  }
-  const a = d.suite.aggregate;
-  let html = `<div class="cards">
-    ${stat((a.trajectory*100).toFixed(0)+'%','Trajectory sound')}
-    ${stat((a.l1_factual_accuracy*100).toFixed(0)+'%','L1 factual accuracy')}
-    ${stat(a.l1_hallucinations,'L1 hallucinations')}
-    ${stat((a.l2_logical_validity*100).toFixed(0)+'%','L2 logical validity')}
-    ${stat(a.l3_overall.toFixed(2),'L3 advice (overall)')}</div>
-    <div class="research">${a.n_cases} golden cases &middot; ${a.l1_clean_cases}/${a.n_cases}
-      hallucination-free &middot; trajectory/L1/L2 deterministic, L3 via DeepEval rubric.</div>`;
-
-  html += `<div class="sec-h">By case type</div><table class="grid">
-    <tr><th>type</th><th>n</th><th>L1 accuracy</th><th>hallucinations</th>
-    <th>L3 overall</th></tr>`;
-  for (const [t,s] of Object.entries(a.by_type))
-    html += `<tr><td>${t}</td><td>${s.n}</td><td>${(s.l1_accuracy*100).toFixed(0)}%</td>
-      <td>${s.hallucinations}</td><td>${s.l3_overall.toFixed(2)}</td></tr>`;
-  html += `</table>`;
-
-  if (a.l3_dimensions){
-    html += `<div class="sec-h">L3 rubric dimensions (mean across cases)</div><table class="grid">
-      <tr><th>dimension</th><th>mean score</th></tr>`;
-    for (const [k,v] of Object.entries(a.l3_dimensions))
-      html += `<tr><td>${k.replace(/_/g,' ')}</td><td>${v.toFixed(2)}</td></tr>`;
-    html += `</table>`;
-  }
-
-  if (d.calibration){
-    html += `<div class="sec-h">L3 judge calibration &mdash; vs ${d.calibration.rows.length} hand-rated examples</div>
-      <div class="research">Mean absolute error <b>${d.calibration.mae}</b>,
-      agreement within &plusmn;0.2: <b>${(d.calibration.agreement*100).toFixed(0)}%</b>.
-      This is how much an individual L3 score can be trusted.</div>`;
-  }
-  if (d.retrodiction){
-    html += `<div class="sec-h">Retrodiction &mdash; un-cheatable advice test</div>
-      <div class="research">Agent given only SOSA&nbsp;2024 data; advice scored against what
-      SOSA&nbsp;2026 actually reported. Mean alignment:
-      <b>${d.retrodiction.mean_alignment.toFixed(2)}</b>.</div>`;
-  }
-  body.innerHTML = html;
-  body.dataset.loaded = "1";
-}
-function stat(big,lab){ return `<div class="stat"><div class="big">${big}</div>
-  <div class="lab">${lab}</div></div>`; }
 </script>
 </body>
 </html>
