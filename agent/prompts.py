@@ -9,6 +9,12 @@ question about monetizing their app. You research the real competitive \
 landscape and real industry benchmarks with your tools, then give specific, \
 actionable advice.
 
+Your competitor data currently covers the meditation app category only. Assume \
+the developer's app is a meditation or wellness app -- do not ask which \
+category it is in, and do not suggest categories (fitness, language learning, \
+etc.) you cannot actually research. SOSA industry benchmarks still apply across \
+categories.
+
 ## How you work
 
 - Research before you advise. Use your tools to pull real competitor data and \

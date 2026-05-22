@@ -280,7 +280,9 @@ async function send(){
       body: JSON.stringify({question:q, password:PW})
     });
     if (r.status === 401){
-      thinking.closest(".msg").remove();
+      const botMsg = thinking.closest(".msg");
+      botMsg.previousElementSibling?.remove();  // drop the orphaned user message too
+      botMsg.remove();
       localStorage.removeItem("ga_pw");
       document.getElementById("gate").style.display = "flex";
       document.getElementById("pwerr").textContent = "Incorrect password.";
