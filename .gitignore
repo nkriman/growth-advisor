@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 
 evals/results/run_*.json
+evals/cases/promoted_*.json

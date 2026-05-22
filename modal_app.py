@@ -1,0 +1,47 @@
+"""Modal deployment for the Growth Advisor web app.
+
+Deploy:
+
+    1. Create the secret (Anthropic key + shared password):
+       modal secret create growth-advisor-secrets \\
+         ANTHROPIC_API_KEY=sk-ant-... \\
+         GROWTH_ADVISOR_PASSWORD=your-password
+
+    2. Deploy:
+       modal deploy modal_app.py
+
+Modal returns a public URL. The shared password keeps the API budget safe.
+"""
+from __future__ import annotations
+
+import modal
+
+app = modal.App("growth-advisor")
+
+image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install(
+        "pydantic-ai==1.100.0",
+        "pydantic-evals==1.100.0",
+        "deepeval==4.0.3",
+        "anthropic==0.104.0",
+        "fastapi==0.136.1",
+        "uvicorn==0.47.0",
+    )
+    .add_local_dir("data", "/root/data")
+    .add_local_dir("evals/results", "/root/evals/results")
+    .add_local_dir("app/static", "/root/app/static")
+    .add_local_python_source("agent", "evals", "app")
+)
+
+
+@app.function(
+    image=image,
+    secrets=[modal.Secret.from_name("growth-advisor-secrets")],
+    min_containers=0,
+)
+@modal.asgi_app()
+def web():
+    from app.server import app as fastapi_app
+
+    return fastapi_app

@@ -3,7 +3,17 @@ name = "growth-advisor"
 version = "0.1.0"
 description = "An advisory agent for subscription monetization, with a layered evaluation harness. RevenueCat demo."
 requires-python = ">=3.11"
-dependencies = ["anthropic>=0.69"]
+dependencies = [
+    "pydantic-ai==1.100.0",
+    "pydantic-evals==1.100.0",
+    "deepeval==4.0.3",
+    "anthropic==0.104.0",
+    "fastapi==0.136.1",
+    "uvicorn==0.47.0",
+]
+
+[project.optional-dependencies]
+deploy = ["modal==1.4.3"]
 
 [tool.setuptools]
-packages = ["agent", "evals"]
+packages = ["agent", "evals", "app"]

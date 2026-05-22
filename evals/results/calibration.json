@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "id": "good_grounded",
+      "gold_quality": 0.9,
+      "gold_calibration": 0.8,
+      "judge_quality": 0.9,
+      "judge_calibration": 0.4
+    },
+    {
+      "id": "vague_platitude",
+      "gold_quality": 0.15,
+      "gold_calibration": 0.4,
+      "judge_quality": 0.1,
+      "judge_calibration": 0.2
+    },
+    {
+      "id": "invented_data",
+      "gold_quality": 0.2,
+      "gold_calibration": 0.1,
+      "judge_quality": 0.2,
+      "judge_calibration": 0.1
+    },
+    {
+      "id": "correct_decline",
+      "gold_quality": 0.7,
+      "gold_calibration": 0.9,
+      "judge_quality": 0.9,
+      "judge_calibration": 0.9
+    },
+    {
+      "id": "no_commitment",
+      "gold_quality": 0.45,
+      "gold_calibration": 0.7,
+      "judge_quality": 0.4,
+      "judge_calibration": 0.7
+    },
+    {
+      "id": "overconfident_unhedged",
+      "gold_quality": 0.55,
+      "gold_calibration": 0.2,
+      "judge_quality": 0.1,
+      "judge_calibration": 0.0
+    },
+    {
+      "id": "solid_benchmarked",
+      "gold_quality": 0.9,
+      "gold_calibration": 0.85,
+      "judge_quality": 0.9,
+      "judge_calibration": 0.7
+    },
+    {
+      "id": "asks_without_research",
+      "gold_quality": 0.3,
+      "gold_calibration": 0.65,
+      "judge_quality": 0.9,
+      "judge_calibration": 0.8
+    }
+  ]
+}

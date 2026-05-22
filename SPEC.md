@@ -6,6 +6,15 @@
 
 ---
 
+> **Implementation note (as-built).** This file is the original plan. During
+> the build the harness was moved onto industry frameworks rather than
+> hand-rolled: **Pydantic AI** for the agent and claim extraction,
+> **pydantic_evals** for the suite, **DeepEval** (`GEval`) for the L3 judge.
+> L1/L2 stayed bespoke and deterministic — there is no off-the-shelf
+> "un-cheatable factual grounding" metric. The model is Claude **Haiku 4.5**
+> throughout (cheapest), and the `eval/` package is `evals/`. For the
+> as-built system and current results, read `README.md` and `WRITEUP.md`.
+
 ## 1. Context — why this exists
 
 RevenueCat is hiring engineers to build agentic features. Their AI agent,

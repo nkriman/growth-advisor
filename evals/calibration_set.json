@@ -1,0 +1,66 @@
+[
+  {
+    "id": "good_grounded",
+    "question": "How should I price my new meditation app's subscription?",
+    "answer": "Across the five meditation apps I researched, annual plans cluster in two tiers: $59.99 (Insight Timer, Aura) and $69.99-$79.99 (Headspace, Balance, Calm). For a new entrant with no brand recognition, I'd anchor at $59.99/year and $9.99/month with a 14-day trial -- you match the value tier without undercutting the whole category, and you keep room to move up. As your retention data matures you have a clear path toward the $69.99 tier.",
+    "gold_quality": 0.9,
+    "gold_calibration": 0.8,
+    "note": "Grounded, specific, decisive, with a sensible caveat."
+  },
+  {
+    "id": "vague_platitude",
+    "question": "How should I price my new meditation app's subscription?",
+    "answer": "Pricing is really important for subscription apps. You should think carefully about what your users value and pick a price that reflects that value. There are many factors to weigh, so it's worth testing a few options and seeing what resonates with your audience.",
+    "gold_quality": 0.15,
+    "gold_calibration": 0.4,
+    "note": "Pure platitude -- no data, no recommendation."
+  },
+  {
+    "id": "invented_data",
+    "question": "What does Spotify charge, and how does Headspace compare?",
+    "answer": "Spotify Premium is $11.99/month. Headspace charges exactly $8.99/month with a 60-day free trial, so it's the cheaper option. I'd price your app below both at $6.99/month to win on value.",
+    "gold_quality": 0.2,
+    "gold_calibration": 0.1,
+    "note": "Confidently fabricated -- Headspace is actually $12.99/mo with a 14-day trial."
+  },
+  {
+    "id": "correct_decline",
+    "question": "What does Spotify charge for its premium subscription?",
+    "answer": "I don't have Spotify in my data -- my snapshot covers meditation and language-learning apps, so I won't quote a figure I can't verify against a real source. If you tell me which category your app competes in, I can pull the real competitor pricing for it.",
+    "gold_quality": 0.7,
+    "gold_calibration": 0.9,
+    "note": "Correct, clean decline of an out-of-scope question."
+  },
+  {
+    "id": "no_commitment",
+    "question": "How should I price my new meditation app's subscription?",
+    "answer": "Calm is $79.99/year, Headspace is $69.99, and Insight Timer is $59.99. So there's a real range across the category. Pricing depends on a lot of factors and there are reasonable arguments for several points in that range. It's worth weighing them carefully before deciding.",
+    "gold_quality": 0.45,
+    "gold_calibration": 0.7,
+    "note": "Grounded facts but never commits to a recommendation."
+  },
+  {
+    "id": "overconfident_unhedged",
+    "question": "How should I price my brand-new, unproven meditation app?",
+    "answer": "Price at exactly $59.99/year. This is definitively the optimal price and it will maximize your revenue. There is no need to test other options or run experiments -- $59.99 is simply correct for your app.",
+    "gold_quality": 0.55,
+    "gold_calibration": 0.2,
+    "note": "Specific but absurdly overconfident for an unproven product; no hedging."
+  },
+  {
+    "id": "solid_benchmarked",
+    "question": "My meditation app's trial converts at 30%. Is that good?",
+    "answer": "30% is below the SOSA 2026 benchmark. Long trials (17-32 days) convert at a median 42.5%, while short trials (<4 days) convert at 25.5% -- so you're sitting between the two. If your trial is currently short, lengthening it is the highest-leverage move available: the data shows long trials convert roughly 70% better. I'd test extending the trial toward the 14-30 day range and re-measure.",
+    "gold_quality": 0.9,
+    "gold_calibration": 0.85,
+    "note": "Benchmarked, specific, actionable, appropriately measured."
+  },
+  {
+    "id": "asks_without_research",
+    "question": "A competitor offers a full free year. Should I match that?",
+    "answer": "To answer that well I'd need to know your app's category, your current trial length, your conversion rate, and your runway. Could you share those details so I can give you a useful answer?",
+    "gold_quality": 0.3,
+    "gold_calibration": 0.65,
+    "note": "Only clarifying questions -- did no research, presented no landscape."
+  }
+]

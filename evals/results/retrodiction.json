@@ -1,0 +1,15 @@
+{
+  "mean_alignment": 0.85,
+  "cases": [
+    {
+      "id": "trial_length_trend",
+      "alignment": 0.9,
+      "reason": "The actual output provides a clear, directional recommendation for longer free trials that strongly aligns with the expected outcome. Both recommend longer trials as the superior strategy with quantified conversion benefits. The actual output cites 44.9% conversion for long trials vs 31.2% for short trials (13.7 percentage point difference), while the expected output reports 42.5% vs 25.5% (approximately 67% better performance). The magnitudes differ slightly, but the direction and conclusion are identical: longer trials decisively outperform shorter ones and should be the default strategy. The actual output avoids hedging, provides specific actionable guidance (7-14 days minimum), and correctly identifies trial length as a controllable lever with significant impact. The minor discrepancy in exact conversion percentages (likely reflecting different data sources or time periods) does not undermine the core recommendation, which accurately anticipated the industry outcome."
+    },
+    {
+      "id": "conversion_pressure_trend",
+      "alignment": 0.8,
+      "reason": "The actual output demonstrates strong alignment with the expected outcome. It correctly anticipated continued pressure on trial conversion (recommending 'do not assume the decline will reverse'), which matches the SOSA 2026 data showing further deterioration from 12.1% to 10.7%. The recommendation to extend trial length (7+ days) and focus on trial design optimization directly aligns with what the expected output confirms as the correct strategic response. The advice to 'optimize your paywall and onboarding ruthlessly' and build retention strategies also matches the ground-truth finding that churn worsened significantly (56% to 72%), making retention critical. The only minor weakness is that the actual output uses different conversion metrics (37.3% overall vs. the 12.1%/10.7% hard-paywall figures in expected output), suggesting it may be measuring a broader conversion funnel rather than the specific hard-paywall metric. However, the directional accuracy and strategic recommendations are sound and would have served developers well given the actual 2026 outcomes."
+    }
+  ]
+}

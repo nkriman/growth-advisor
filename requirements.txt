@@ -1,0 +1,7 @@
+pydantic-ai==1.100.0
+pydantic-evals==1.100.0
+deepeval==4.0.3
+anthropic==0.104.0
+fastapi==0.136.1
+uvicorn==0.47.0
+modal==1.4.3

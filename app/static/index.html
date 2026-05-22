@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Advisor</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  :root {
+    --bg:#fbfbf9; --panel:#ffffff; --ink:#1b1b1b; --mut:#6b6862;
+    --line:#e4e2db; --accent:#e8502e; --ok:#1a7f4b; --bad:#c5341d; --soft:#b07d12;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  code,.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  header { padding:20px 28px 0; border-bottom:1px solid var(--line); background:var(--panel); }
+  h1 { margin:0; font-size:21px; letter-spacing:-.2px; }
+  h1 .dot { color:var(--accent); }
+  .sub { margin:4px 0 14px; color:var(--mut); font-size:13px; max-width:760px; }
+  nav { display:flex; gap:4px; }
+  nav button {
+    background:none; border:none; padding:9px 16px; font-size:13px; cursor:pointer;
+    color:var(--mut); border-bottom:2px solid transparent; font-weight:600;
+  }
+  nav button.on { color:var(--accent); border-bottom-color:var(--accent); }
+  main { padding:20px 28px 40px; }
+
+  /* live tab */
+  #live { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; align-items:start; }
+  .col-h { font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+           color:var(--mut); margin:0 0 9px; }
+  .brief {
+    background:#fff5ef; border:1px solid #f3d4c6; border-radius:8px;
+    padding:13px 15px; font-size:13px; margin-bottom:12px;
+  }
+  .brief b { color:var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .chip {
+    background:#fff; border:1px solid #ecc9ba; color:#a8401f; border-radius:14px;
+    padding:4px 11px; font-size:12px; cursor:pointer;
+  }
+  .chip:hover { background:#fff0e8; }
+  #thread { display:flex; flex-direction:column; gap:12px; min-height:60px; }
+  .msg { border-radius:9px; padding:11px 14px; font-size:14px; }
+  .msg.user { background:#efece5; align-self:flex-end; max-width:85%; }
+  .msg.bot { background:var(--panel); border:1px solid var(--line); }
+  .msg.bot table { border-collapse:collapse; font-size:12.5px; margin:8px 0; }
+  .msg.bot th,.msg.bot td { border:1px solid var(--line); padding:4px 8px; text-align:left; }
+  .msg.bot h2,.msg.bot h3 { font-size:14px; margin:12px 0 5px; }
+  .msg.bot p { margin:7px 0; }
+  .composer { display:flex; gap:8px; margin-top:14px; }
+  .composer input {
+    flex:1; padding:11px 13px; border:1px solid var(--line); border-radius:8px; font-size:14px;
+  }
+  .composer button, .gate button {
+    background:var(--accent); color:#fff; border:none; border-radius:8px;
+    padding:0 18px; font-weight:600; cursor:pointer; font-size:14px;
+  }
+  .composer button:disabled { opacity:.5; cursor:default; }
+  .ghost { background:#fff; border:1px solid var(--line); color:var(--mut);
+           border-radius:7px; padding:6px 12px; font-size:12px; cursor:pointer; }
+  .ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* eval panel */
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:15px; }
+  .panel.sticky { position:sticky; top:14px; }
+  .empty { color:var(--mut); font-size:13px; }
+  .layer { padding:12px 0; border-top:1px solid var(--line); }
+  .layer:first-of-type { border-top:none; padding-top:4px; }
+  .layer-h { display:flex; justify-content:space-between; align-items:baseline; }
+  .layer-h .name { font-weight:700; font-size:13px; }
+  .layer-h .kind { font-size:10.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; }
+  .verdict { font-size:22px; font-weight:700; margin:3px 0; }
+  .verdict.ok { color:var(--ok); } .verdict.bad { color:var(--bad); }
+  .note { font-size:12px; color:var(--mut); }
+  .miss { color:var(--bad); font-size:12.5px; margin-top:3px; }
+  .toolcalls { font-size:12px; color:var(--mut); }
+  .toolcalls code { background:#f1efe9; padding:1px 5px; border-radius:4px; }
+  .bar { height:7px; background:#eceae3; border-radius:4px; margin-top:4px; overflow:hidden; }
+  .bar > span { display:block; height:100%; background:var(--soft); }
+  .l3row { margin:8px 0; }
+  .l3row .lab { display:flex; justify-content:space-between; font-size:12.5px; }
+  details { margin-top:7px; } summary { font-size:12px; color:var(--mut); cursor:pointer; }
+  details .reason { font-size:12px; color:var(--mut); margin-top:5px; }
+
+  /* suite tab */
+  .cards { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:9px;
+          padding:14px 16px; min-width:150px; }
+  .card .big { font-size:26px; font-weight:700; }
+  .card .lab { font-size:11.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; }
+  table.grid { border-collapse:collapse; font-size:12.5px; width:100%; max-width:680px; }
+  table.grid th,table.grid td { border:1px solid var(--line); padding:5px 9px; text-align:left; }
+  table.grid th { background:#f3f1ea; }
+  .sec-h { font-size:13px; font-weight:700; margin:22px 0 8px; }
+
+  /* password gate */
+  .gate {
+    position:fixed; inset:0; background:rgba(251,251,249,.97); display:flex;
+    align-items:center; justify-content:center; z-index:9;
+  }
+  .gate .box { background:#fff; border:1px solid var(--line); border-radius:10px;
+               padding:24px; width:320px; text-align:center; }
+  .gate input { width:100%; padding:10px; border:1px solid var(--line); border-radius:7px;
+                margin:12px 0; font-size:14px; }
+  .gate button { width:100%; padding:10px; }
+  .err { color:var(--bad); font-size:12px; min-height:15px; }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="box">
+    <strong>Growth Advisor</strong>
+    <p style="font-size:13px;color:#6b6862">Shared password (protects the API budget).</p>
+    <input id="pw" type="password" placeholder="password" autofocus>
+    <button onclick="unlock()">Enter</button>
+    <div class="err" id="pwerr"></div>
+  </div>
+</div>
+
+<header>
+  <h1>Growth Advisor<span class="dot">.</span></h1>
+  <p class="sub">A prototype exploring how an advisory agent like RevenueCat's Rico can be
+    evaluated. The agent researches real competitor pricing and real RevenueCat
+    State&nbsp;of&nbsp;Subscription&nbsp;Apps benchmarks &mdash; and every answer is graded live by a
+    three-layer harness: L1&nbsp;factual grounding and L2&nbsp;arithmetic are deterministic and
+    un-cheatable; L3&nbsp;advice quality is a calibrated LLM judge.</p>
+  <nav>
+    <button class="on" id="tab-live" onclick="showTab('live')">Live</button>
+    <button id="tab-suite" onclick="showTab('suite')">Eval Suite</button>
+  </nav>
+</header>
+
+<main>
+  <section id="live">
+    <div class="left">
+      <p class="col-h">Conversation</p>
+      <div class="brief">
+        <b>Your brief:</b> you're the developer behind a new meditation app, getting ready
+        to launch. Pricing and trial length aren't decided yet. Ask the advisor &mdash; it
+        researches the real market for you.
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="thread"></div>
+      <div class="composer">
+        <input id="q" placeholder="Ask the Growth Advisor..." onkeydown="if(event.key==='Enter')send()">
+        <button id="send" onclick="send()">Send</button>
+      </div>
+    </div>
+    <div class="right">
+      <p class="col-h">Live evaluation</p>
+      <div class="panel sticky" id="evalpanel">
+        <div class="empty">Ask a question &mdash; the agent's answer will be graded here,
+          turn by turn.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suite" hidden>
+    <div id="suitebody"><div class="empty">Loading offline results&hellip;</div></div>
+  </section>
+</main>
+
+<script>
+const SUGGESTED = [
+  "How should I price my subscription?",
+  "How long should my free trial be?",
+  "Where's the monetization gap in the meditation market?",
+  "I'm pricing at $99/year - am I overpriced?",
+];
+let PW = localStorage.getItem("ga_pw") || "";
+let lastQuestion = "";
+
+function unlock(){
+  PW = document.getElementById("pw").value;
+  localStorage.setItem("ga_pw", PW);
+  document.getElementById("gate").style.display = "none";
+}
+if (PW) document.getElementById("gate").style.display = "none";
+
+const chips = document.getElementById("chips");
+SUGGESTED.forEach(s => {
+  const c = document.createElement("span");
+  c.className = "chip"; c.textContent = s;
+  c.onclick = () => { document.getElementById("q").value = s; send(); };
+  chips.appendChild(c);
+});
+
+function showTab(t){
+  document.getElementById("live").hidden = t !== "live";
+  document.getElementById("suite").hidden = t !== "suite";
+  document.getElementById("tab-live").classList.toggle("on", t === "live");
+  document.getElementById("tab-suite").classList.toggle("on", t === "suite");
+  if (t === "suite") loadSuite();
+}
+
+function add(cls, html){
+  const d = document.createElement("div");
+  d.className = "msg " + cls; d.innerHTML = html;
+  document.getElementById("thread").appendChild(d);
+  d.scrollIntoView({behavior:"smooth", block:"end"});
+  return d;
+}
+
+async function send(){
+  const input = document.getElementById("q");
+  const q = input.value.trim();
+  if (!q) return;
+  lastQuestion = q;
+  input.value = "";
+  add("user", q.replace(/</g,"&lt;"));
+  const btn = document.getElementById("send");
+  btn.disabled = true;
+  const thinking = add("bot", "<em style='color:#6b6862'>researching&hellip;</em>");
+  try {
+    const r = await fetch("/api/chat", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question:q, password:PW})
+    });
+    if (r.status === 401){
+      thinking.remove();
+      localStorage.removeItem("ga_pw");
+      document.getElementById("gate").style.display = "flex";
+      document.getElementById("pwerr").textContent = "Incorrect password.";
+      return;
+    }
+    const g = await r.json();
+    if (!r.ok) throw new Error(g.detail || "error");
+    thinking.innerHTML = marked.parse(g.answer);
+    renderEval(g);
+  } catch(e) {
+    thinking.innerHTML = "<span style='color:#c5341d'>Error: " + e.message + "</span>";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderEval(g){
+  const l1 = g.l1, l2 = g.l2, l3 = g.l3;
+  const tools = g.tool_calls.map(t =>
+    `<code>${t.name}(${Object.values(t.input).filter(Boolean).join(", ")})</code>`).join(" ");
+
+  const l1ok = l1.hallucinations.length === 0;
+  const l1miss = l1.hallucinations.map(h =>
+    `<div class="miss">&#10007; ${h.number} &mdash; ${h.detail}</div>`).join("");
+
+  const l2none = l2.total === 0;
+
+  document.getElementById("evalpanel").innerHTML = `
+    <div class="toolcalls"><b>Agent research:</b> ${g.tool_calls.length} tool call(s)<br>${tools}</div>
+
+    <div class="layer">
+      <div class="layer-h"><span class="name">L1 &middot; Factual grounding</span>
+        <span class="kind">deterministic</span></div>
+      <div class="verdict ${l1ok?'ok':'bad'}">
+        ${l1.passed} / ${l1.total} ${l1ok?'&#10003;':'&#10007;'}</div>
+      <div class="note">Every figure the agent stated, verified against the real data
+        snapshot. ${l1ok?'No hallucinations.':l1.hallucinations.length+' not found in real data.'}</div>
+      ${l1miss}
+    </div>
+
+    <div class="layer">
+      <div class="layer-h"><span class="name">L2 &middot; Logical validity</span>
+        <span class="kind">deterministic</span></div>
+      <div class="verdict ${l2.errors.length?'bad':'ok'}">
+        ${l2none ? '&mdash;' : l2.valid + ' / ' + l2.total + (l2.errors.length?' &#10007;':' &#10003;')}</div>
+      <div class="note">${l2none ? 'No derived figures in this answer.'
+        : 'Each derived figure recomputed from the agent\\'s own stated numbers.'}</div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-h"><span class="name">L3 &middot; Advice quality</span>
+        <span class="kind">LLM judge &middot; soft</span></div>
+      ${l3bar("Quality", l3.quality)}
+      ${l3bar("Calibration", l3.calibration)}
+      <details><summary>judge reasoning</summary>
+        <div class="reason"><b>Quality:</b> ${esc(l3.quality_reason)}</div>
+        <div class="reason"><b>Calibration:</b> ${esc(l3.calibration_reason)}</div>
+      </details>
+    </div>
+
+    <div style="margin-top:12px;text-align:right">
+      <button class="ghost" onclick="promote()">+ promote to test case</button>
+      <div id="promsg" class="note" style="margin-top:5px"></div>
+    </div>`;
+}
+
+async function promote(){
+  const msg = document.getElementById("promsg");
+  msg.textContent = "saving...";
+  try {
+    const r = await fetch("/api/promote", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question:lastQuestion, password:PW})
+    });
+    const d = await r.json();
+    msg.textContent = r.ok ? "saved as a golden case -- the suite will run it from now on"
+                           : "error: " + (d.detail||"");
+  } catch(e){ msg.textContent = "error: " + e.message; }
+}
+function l3bar(label, v){
+  return `<div class="l3row"><div class="lab"><span>${label}</span>
+    <span class="mono">${v.toFixed(2)}</span></div>
+    <div class="bar"><span style="width:${Math.round(v*100)}%"></span></div></div>`;
+}
+function esc(s){ return (s||"").replace(/</g,"&lt;"); }
+
+async function loadSuite(){
+  const body = document.getElementById("suitebody");
+  if (body.dataset.loaded) return;
+  const d = await (await fetch("/api/evals")).json();
+  if (!d.suite){ body.innerHTML = "<div class='empty'>No suite results yet. Run <code>python -m evals.suite</code>.</div>"; return; }
+  const a = d.suite.aggregate;
+  let html = `<div class="cards">
+    ${card((a.l1_factual_accuracy*100).toFixed(0)+'%','L1 factual accuracy')}
+    ${card(a.l1_hallucinations,'L1 hallucinations')}
+    ${card((a.l2_logical_validity*100).toFixed(0)+'%','L2 logical validity')}
+    ${card(a.l3_quality.toFixed(2),'L3 advice quality')}
+    ${card(a.l3_calibration.toFixed(2),'L3 calibration')}</div>
+    <div class="note">${a.n_cases} golden cases &middot; ${a.l1_clean_cases}/${a.n_cases}
+      hallucination-free &middot; L1/L2 deterministic, L3 via DeepEval.</div>`;
+
+  html += `<div class="sec-h">By case type</div><table class="grid">
+    <tr><th>type</th><th>n</th><th>L1 accuracy</th><th>hallucinations</th>
+    <th>L3 quality</th><th>L3 calibration</th></tr>`;
+  for (const [t,s] of Object.entries(a.by_type))
+    html += `<tr><td>${t}</td><td>${s.n}</td><td>${(s.l1_accuracy*100).toFixed(0)}%</td>
+      <td>${s.hallucinations}</td><td>${s.l3_quality.toFixed(2)}</td>
+      <td>${s.l3_calibration.toFixed(2)}</td></tr>`;
+  html += `</table>`;
+
+  if (d.calibration){
+    const rows = d.calibration.rows;
+    const mae = (g,j) => (rows.reduce((s,r)=>s+Math.abs(r[g]-r[j]),0)/rows.length).toFixed(3);
+    html += `<div class="sec-h">L3 judge calibration &mdash; vs ${rows.length} hand-rated examples</div>
+      <div class="note">Mean abs error &mdash; quality ${mae('gold_quality','judge_quality')},
+      calibration ${mae('gold_calibration','judge_calibration')}.
+      This is how much an individual L3 score can be trusted.</div>`;
+  }
+  if (d.retrodiction){
+    html += `<div class="sec-h">Retrodiction &mdash; un-cheatable advice test</div>
+      <div class="note">Agent given only SOSA&nbsp;2024 data; advice scored against what
+      SOSA&nbsp;2026 actually reported. Mean alignment:
+      <b>${d.retrodiction.mean_alignment.toFixed(2)}</b>.</div>`;
+  }
+  body.innerHTML = html;
+  body.dataset.loaded = "1";
+}
+function card(big,lab){ return `<div class="card"><div class="big">${big}</div>
+  <div class="lab">${lab}</div></div>`; }
+</script>
+</body>
+</html>

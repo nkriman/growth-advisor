@@ -66,13 +66,22 @@ class Claim:
     unit: str = "other"
 
 
-_extractor = Agent(
-    AGENT_MODEL,
-    output_type=list[RawClaim],
-    system_prompt=_INSTRUCTIONS,
-    retries=2,
-    model_settings={"temperature": 0.0},
-)
+_extractor: Agent | None = None
+
+
+def _get_extractor() -> Agent:
+    # Built lazily so importing this module (e.g. for the Claim type, or in
+    # tests of the deterministic layers) does not require an API key.
+    global _extractor
+    if _extractor is None:
+        _extractor = Agent(
+            AGENT_MODEL,
+            output_type=list[RawClaim],
+            system_prompt=_INSTRUCTIONS,
+            retries=2,
+            model_settings={"temperature": 0.0},
+        )
+    return _extractor
 
 
 def _parse_number(s: str) -> tuple[float | None, str]:
@@ -104,10 +113,10 @@ def _to_claim(raw: RawClaim) -> Claim:
 
 
 def extract_claims(answer: str) -> list[Claim]:
-    res = _extractor.run_sync(f"--- ANSWER ---\n{answer}")
+    res = _get_extractor().run_sync(f"--- ANSWER ---\n{answer}")
     return [_to_claim(r) for r in res.output]
 
 
 async def aextract_claims(answer: str) -> list[Claim]:
-    res = await _extractor.run(f"--- ANSWER ---\n{answer}")
+    res = await _get_extractor().run(f"--- ANSWER ---\n{answer}")
     return [_to_claim(r) for r in res.output]
