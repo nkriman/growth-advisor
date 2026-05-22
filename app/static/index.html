@@ -229,6 +229,7 @@ const SUGGESTED = [
 ];
 let PW = localStorage.getItem("ga_pw") || "";
 let lastQuestion = "";
+let busy = false;
 
 function unlock(){
   PW = document.getElementById("pw").value;
@@ -265,14 +266,17 @@ function add(role, html){
 }
 
 async function send(){
+  if (busy) return;                       // re-entry guard: one request at a time
   const input = document.getElementById("q");
   const q = input.value.trim();
   if (!q) return;
+  busy = true;
   lastQuestion = q;
   input.value = "";
   add("user", esc(q));
   const btn = document.getElementById("send");
   btn.disabled = true;
+  input.disabled = true;
   const thinking = add("bot", "<em style='color:#8a8a96'>researching&hellip; (~10&ndash;20s)</em>");
   try {
     const r = await fetch("/api/chat", {
@@ -296,6 +300,8 @@ async function send(){
     thinking.innerHTML = "<span style='color:#c5341d'>Error: " + e.message + "</span>";
   } finally {
     btn.disabled = false;
+    input.disabled = false;
+    busy = false;
   }
 }
 
