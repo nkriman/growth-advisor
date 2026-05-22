@@ -6,6 +6,18 @@
   "note": "Real public US subscription pricing for meditation apps, collected from official sources and store listings. Prices are in USD and can vary by region/promotion. Each app records its sources for auditability.",
   "apps": [
     {
+      "app_id": "breathwork_minimal",
+      "name": "Breathwork Minimal",
+      "developer": "Nicolas Kriman Fernandez",
+      "data_confidence": "high",
+      "subscriptions": [],
+      "free_trial_days": 0,
+      "notes": "The developer's own app. Free, with no in-app purchases and no subscription -- not yet monetized. Included so the advisor can analyze a real, unmonetized app against the monetized competitive set.",
+      "sources": [
+        "https://apps.apple.com/app/breathwork-minimal/id6761297101"
+      ]
+    },
+    {
       "app_id": "calm",
       "name": "Calm",
       "developer": "Calm.com, Inc.",

@@ -20,14 +20,15 @@ RevenueCat "Agents" role is actually about — is *reliability and evaluation*:
 being able to look at an agent's answer and say whether it was good, and why.
 
 The trap is that "evaluating an advisory agent" sounds like one problem but is
-really three, with very different honesty profiles. So the harness has three
-layers, and is explicit about what each one can and cannot prove:
+really four, with very different honesty profiles. The harness has four layers
+and is explicit about what each one can and cannot prove:
 
 | Layer | Grades | How | Cheat-resistance |
 |------|--------|-----|------------------|
+| **Trajectory** | The path the agent took | Deterministic checks on the tool-use trace — no redundant calls, well-formed calls, no runaway loop | **Un-cheatable** — structural facts about the trace |
 | **L1 — Factual grounding** | Every figure the agent stated | Deterministic check against the real, committed data snapshot (plus numbers from the user's own question) | **Un-cheatable** — a number is either in real data or it is not |
 | **L2 — Logical validity** | Every figure the agent *derived* | Deterministic recomputation from the agent's own stated numbers | **Un-cheatable by math** — arithmetic is not an opinion |
-| **L3 — Advice quality** | Is the recommendation actually good? | LLM-as-judge (DeepEval `GEval`), against a published rubric | **Honestly soft** — and *calibrated*, so you know how soft |
+| **L3 — Advice quality** | Is the recommendation actually good? | An adversarial rubric checklist — a skeptical LLM reviewer answers a fixed set of yes/no questions per dimension | **Honestly soft** — and *calibrated*, so you know how soft |
 
 The honest move is the last column. There is no objective answer key for "is
 this good advice", so L3 cannot be un-cheatable — and pretending otherwise
@@ -43,16 +44,15 @@ key is RevenueCat's own later publication.
 
 ## Current results
 
-From the 22-case golden suite (`evals/results/latest.json`):
+From the 23-case golden suite (`evals/results/latest.json`), on Claude
+**Haiku 4.5** (cheapest model — one config knob in `agent/config.py`):
 
-- **L1 factual grounding:** 100% — 0 hallucinations, 22/22 cases clean
-- **L2 logical validity:** 98% — the 2 flags are claim-extraction noise, not real arithmetic errors (see `WRITEUP.md`)
-- **L3 advice quality / calibration:** ~0.80 / ~0.80
-- **L3 judge calibration:** mean abs error ≈ 0.15 vs hand-rated gold — i.e. trust an individual L3 score to roughly ±0.15
+- **Trajectory:** 100% — every run took a sound tool-use path
+- **L1 factual grounding:** 100% — 0 hallucinations, every case clean
+- **L2 logical validity:** ~90% — the flags are claim-extraction noise, not real arithmetic errors (see `WRITEUP.md`)
+- **L3 advice quality:** ~0.68 overall — the judge is *adversarial*, so this is a deliberately critical number, not a vanity score
+- **L3 judge calibration:** mean abs error ≈ 0.13 vs hand-rated gold — i.e. trust an individual L3 score to roughly ±0.13
 - **Retrodiction alignment:** 0.85
-
-All numbers run on Claude **Haiku 4.5** (cheapest model; one config knob in
-`agent/config.py`).
 
 ## Quickstart
 
@@ -61,7 +61,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
 
-python -m evals.suite          # run the 22-case layered evaluation
+python -m evals.suite          # run the 23-case layered evaluation
 python -m evals.calibrate      # measure how much to trust the L3 judge
 python -m evals.retrodiction   # the un-cheatable advice test
 python -m scripts.build_snapshot   # provenance report for the data
@@ -75,19 +75,22 @@ Deploy to a public URL with Modal: see [`modal_app.py`](modal_app.py).
 ## How it's built
 
 - **Agent** — Pydantic AI agent, three tools over a real public-data snapshot
-  (`agent/`).
+  (`agent/`); every run captures a trace (reasoning + tool calls + tokens).
 - **Data** — real App Store / Play Store pricing for meditation and
   language-learning apps, plus real RevenueCat SOSA benchmarks. Committed with
   per-record source URLs (`data/snapshot/`); the agent never invents data and
-  the snapshot is auditable.
+  the snapshot is auditable. It includes a real unmonetized app — *Breathwork
+  Minimal* — so the agent can be asked to advise on monetizing it.
 - **Harness** — `pydantic_evals` Dataset/Cases/Evaluators orchestrates the run;
-  L1/L2 are deterministic Python; L3 is DeepEval `GEval` (`evals/`).
-- **Web app** — FastAPI + a single static page, dual-screen (`app/`).
+  Trajectory/L1/L2 are deterministic Python; L3 is an adversarial rubric-checklist
+  judge; retrodiction uses DeepEval `GEval` (`evals/`).
+- **Web app** — FastAPI + a single static page, dual-screen: chat + agent trace
+  on the left, the live layered evaluation on the right (`app/`).
 
 ```
 agent/      advisor (Pydantic AI), tools, prompt, model config
 data/       committed real-data snapshot + provenance
-evals/      claims · factual (L1) · logical (L2) · judge (L3, DeepEval)
+evals/      claims · trajectory · factual (L1) · logical (L2) · judge (L3)
             harness · suite (pydantic_evals) · calibrate · retrodiction
             rubric.md · cases/ · results/
 app/        FastAPI server + dual-screen UI

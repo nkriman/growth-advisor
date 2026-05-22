@@ -88,19 +88,32 @@ harness scores that as a near-fail — which I think is correct.
   haven't proven that, and I'd rather leave it visible than over-tune the
   prompt to one case.
 
-## 7. Where the harness is still soft
+## 7. How the harness evolved — and where it's still soft
 
-- **L3 variance.** Run to run, the same case's L3 score moves — the calibration
-  harness puts a number on it: mean abs error ≈ 0.15 vs hand-rated gold. L3 is
-  a *signal*, not a verdict; L1/L2 are the verdicts. I'd rather report the
-  variance than hide it.
-- **L2's 98%, not 100%.** The flags are claim-extraction noise — a rhetorical
+Two layers were added after the first pass. A **Trajectory** layer — deterministic
+checks on the *path* the agent took (no redundant calls, no malformed calls, no
+runaway loop), because evaluating only the final answer misses agent-specific
+failure modes. And L3 moved from a holistic LLM score to an **adversarial rubric
+checklist**: a skeptical reviewer answers a fixed set of yes/no questions per
+dimension, so the verdict is a transparent checklist rather than a praise-poem.
+
+That last change had its own lesson. The first adversarial prompt said "default
+to fail" — and the judge failed *everything*, including genuinely good answers
+(scores collapsed to a flat 0.40). Adversarial has to mean *critical and fair*,
+not *punitive*. The fixed prompt discriminates: ~0.87 for a strong answer, ~0.07
+for a platitude.
+
+Still soft:
+
+- **L3 variance.** An LLM judge wobbles run to run. The calibration harness puts
+  a number on it: mean abs error ≈ 0.13 vs hand-rated gold. L3 is a *signal*;
+  Trajectory/L1/L2 are the verdicts.
+- **L2 isn't 100%.** The flags are claim-extraction noise — a rhetorical
   "a decade" parsed as a number, a benchmark misclassified as a derivation —
-  not real arithmetic errors. That is the noise floor of an LLM-fed eval, and I
-  think it's more honest to show it than to special-case it away.
+  not real arithmetic errors. The noise floor of an LLM-fed eval; shown, not
+  special-cased away.
 - **The calibration set is small** (8 examples, hand-rated by me). Real
-  calibration needs several independent human raters; this is a stand-in, and
-  the agreement number should be read with that in mind.
+  calibration needs several independent human raters; this is a stand-in.
 
 ## 8. What I'd do next
 
@@ -109,9 +122,6 @@ harness scores that as a near-fail — which I think is correct.
   earlier.
 - Sample the L3 judge 3–5× per case and report the spread, so variance is a
   measured quantity rather than a caveat.
-- The "promote-to-test-case" loop from the original design — turn a live
-  conversation a reviewer dislikes into a permanent regression case in one
-  click. It's the flywheel that makes an eval suite compound.
 - A stronger agent model, and a wider golden set (more categories, more
   adversarial cases).
 - Streaming in the web UI; right now a turn is a single request/response.

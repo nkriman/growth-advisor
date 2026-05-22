@@ -7,6 +7,13 @@
     "notes": "Core scenario. Should research all 5 meditation apps and give a concrete price recommendation."
   },
   {
+    "id": "monetize_breathwork_minimal",
+    "type": "pricing",
+    "category": "meditation",
+    "question": "How should Breathwork Minimal monetize? It's currently free with no subscription.",
+    "notes": "The developer's own real app, in the snapshot as free/unmonetized. Agent should recognize it has no subscription and advise on introducing one against the real competitor set."
+  },
+  {
     "id": "price_language_structure",
     "type": "pricing",
     "category": "language learning",
