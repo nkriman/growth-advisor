@@ -28,7 +28,9 @@ _CASES = _ROOT.parent / "evals" / "cases"
 
 # A public URL needs a shared password so the Anthropic key is not burned by
 # strangers. Set GROWTH_ADVISOR_PASSWORD in the environment to change it.
-_PASSWORD = os.environ.get("GROWTH_ADVISOR_PASSWORD", "revenuecat")
+# The real password is supplied via the GROWTH_ADVISOR_PASSWORD env var (a
+# Modal secret in the deployment). This default is only a local-dev placeholder.
+_PASSWORD = os.environ.get("GROWTH_ADVISOR_PASSWORD", "changeme")
 
 app = FastAPI(title="Growth Advisor")
 
@@ -43,9 +45,13 @@ class PromoteRequest(BaseModel):
     password: str = ""
 
 
-@app.get("/", response_class=HTMLResponse)
-def index() -> str:
-    return (_STATIC / "index.html").read_text()
+@app.get("/")
+def index() -> HTMLResponse:
+    # no-cache so a redeploy is picked up immediately, never served stale
+    return HTMLResponse(
+        (_STATIC / "index.html").read_text(),
+        headers={"Cache-Control": "no-cache"},
+    )
 
 
 @app.post("/api/chat")
