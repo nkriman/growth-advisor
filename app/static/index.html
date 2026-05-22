@@ -199,7 +199,7 @@
              target="_blank" rel="noopener">Breathwork Minimal</a> &mdash; a real iOS app,
           live on the App Store and built by me, currently free and not yet monetized. Ask
           the advisor how to monetize it; it researches the real meditation market for you.
-          Each answer takes about 10&ndash;15 seconds.
+          Each answer takes about 10&ndash;20 seconds.
           <div class="chips" id="chips"></div>
         </div>
         <div id="thread"></div>
@@ -273,7 +273,7 @@ async function send(){
   add("user", esc(q));
   const btn = document.getElementById("send");
   btn.disabled = true;
-  const thinking = add("bot", "<em style='color:#8a8a96'>researching&hellip; (~10&ndash;15s)</em>");
+  const thinking = add("bot", "<em style='color:#8a8a96'>researching&hellip; (~10&ndash;20s)</em>");
   try {
     const r = await fetch("/api/chat", {
       method:"POST", headers:{"Content-Type":"application/json"},
