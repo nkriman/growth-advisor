@@ -163,6 +163,13 @@
     border-radius:9px; margin:12px 0; font-size:14px; }
   .gate button { width:100%; padding:11px; }
   .err { color:var(--bad); font-size:12px; min-height:15px; }
+
+  /* narrow screens: stack the two panes instead of side-by-side */
+  @media (max-width: 720px) {
+    header, main { padding-left:16px; padding-right:16px; }
+    #live { grid-template-columns:1fr; }
+    .panel.sticky { position:static; }
+  }
 </style>
 </head>
 <body>
